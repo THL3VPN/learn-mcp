@@ -1,4 +1,4 @@
-Live MCP URL (replace with your deployed URL): `https://learn-mcp-step-01.<YOUR-SUBDOMAIN>.workers.dev/mcp`
+Live MCP URL (replace with your deployed URL): `https://learn-mcp-step-01.johntmoy13.workers.dev/mcp`
 
 ## Run locally
 
