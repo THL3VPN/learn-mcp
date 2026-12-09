@@ -1,0 +1,13 @@
+{
+	"name": "learn-mcp-step-02",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-09",
+	"workers_dev": true,
+	// Replace this local test ID with the namespace ID from your Cloudflare account.
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "062349e187534774b9e53f74f0476e54"
+		}
+	]
+}
