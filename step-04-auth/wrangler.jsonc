@@ -1,0 +1,22 @@
+{
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "e9515dda51414b40ac02a73cd7c168fe"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-04.johntmoy13.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "ca058da3-af17-4e39-884e-f7455d166756"
+    }
+  ]
+}
