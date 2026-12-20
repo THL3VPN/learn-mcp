@@ -1,0 +1,17 @@
+{
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "550592ce711e4de59b42ce78d0e1fbd7" }],
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.johntmoy13.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-06-auth",
+      "database_id": "20df3a9e-db60-4c15-8ce5-c79bc906d0cf"
+    }
+  ]
+}
