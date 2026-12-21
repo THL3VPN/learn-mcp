@@ -1,0 +1,21 @@
+{
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "585705a8fda4455f82bbfdfefcd01c9f" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "0476436db28d45228cf3bd5c81d3c7ad" }
+  ],
+  "kv_namespaces": [{ "binding": "SETTINGS", "id": "ed1f15e5b39544d1a48c68631b36e8d5" }],
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.johntmoy13.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "2b173e07-61cf-4dc3-94b5-bfcc074b95af"
+    }
+  ]
+}

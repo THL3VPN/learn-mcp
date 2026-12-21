@@ -1,0 +1,40 @@
+{
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@better-auth/sso": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.1",
+    "better-auth": "^1.7.30",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "name": "learn-mcp-step-07",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file=.env node_modules/wrangler/bin/wrangler.js dev",
+    "typecheck": "wrangler types && tsc",
+    "test": "node scripts/test-sales.ts",
+    "deploy": "wrangler deploy",
+    "db:migrate": "node --env-file-if-exists=.env.migrations scripts/migrate.ts",
+    "db:seed": "node --env-file-if-exists=.env.migrations scripts/seed-company.ts",
+    "test:queries": "node scripts/test-sales.ts --check-queries",
+    "test:integration": "node scripts/test-sales.ts",
+    "db:migrate:all": "node --env-file-if-exists=.env.migrations scripts/migrate.ts --all",
+    "db:register": "node --env-file-if-exists=.env.migrations scripts/register-tenant.ts",
+    "db:check-routes": "node --env-file=.env scripts/check-routes.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.4",
+    "@types/node": "24.19.4",
+    "@types/pg": "^8.23.1",
+    "auth": "^1.7.30",
+    "cf": "^1.1.0",
+    "jose": "^6.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.1"
+  }
+}
