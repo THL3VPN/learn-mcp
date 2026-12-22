@@ -1,0 +1,8 @@
+BETTER_AUTH_URL=http://localhost:8787
+BETTER_AUTH_SECRET=replace-me
+
+# Direct step-07-dev URL only. Set this in the ignored .env file for npm run dev.
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:PASSWORD@DEV_HOST/neondb?sslmode=verify-full
+
+# Optional. Supply one existing Step 07 D1 organization and its staff-only OIDC app.
+# STAFF_OIDC='{"orgId":"replace-with-organization-id","domain":"example.org","issuer":"https://login.example.org","clientId":"replace-me","clientSecret":"replace-me"}'
