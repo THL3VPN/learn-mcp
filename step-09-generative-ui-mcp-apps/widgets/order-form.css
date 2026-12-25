@@ -1,0 +1,65 @@
+form p {
+  color: var(--muted);
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+input {
+  min-width: 0;
+  font-weight: 400;
+  background: var(--color-background-primary, light-dark(#fff, #19232f));
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, 0.5fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+footer {
+  justify-content: space-between;
+}
+
+.create-order {
+  background: var(--color-background-inverse, light-dark(#18232d, #f1f4f8));
+  color: var(--color-text-inverse, light-dark(#fff, #18232d));
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .line label:first-child {
+    grid-column: 1 / -1;
+  }
+}

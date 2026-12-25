@@ -1,0 +1,47 @@
+thead {
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow: auto;
+  margin-top: 0.75rem;
+  max-height: 24rem;
+}
+
+table {
+  width: 100%;
+  min-width: 28rem;
+  border-spacing: 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+time, tr > :last-child {
+  white-space: nowrap;
+}
+
+tr > :last-child {
+  text-align: right;
+}
+
+button:disabled {
+  cursor: wait;
+}

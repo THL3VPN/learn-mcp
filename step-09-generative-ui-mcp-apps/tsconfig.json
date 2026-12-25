@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "vite/client",
+      "@cloudflare/vitest-plugin/types"
+    ]
+  },
+  "include": [
+    ".cloudflare/types",
+    "src",
+    "scripts/build-widgets.ts",
+    "scripts/migrate.ts",
+    "scripts/embed.ts",
+    "scripts/eval-retrieval.ts",
+    "scripts/check-routes.ts",
+    "scripts/accounts.ts",
+    "scripts/register-tenant.ts",
+    "scripts/seed-company.ts",
+    "scripts/test-sales.ts",
+    "test",
+    "vitest.config.ts"
+  ]
+}
