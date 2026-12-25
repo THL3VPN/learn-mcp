@@ -10,14 +10,16 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": [
-      "./worker-configuration.d.ts",
       "node",
       "@cloudflare/vitest-plugin/types"
     ]
   },
   "include": [
+    ".cloudflare/types",
     "src",
     "scripts/migrate.ts",
+    "scripts/embed.ts",
+    "scripts/eval-retrieval.ts",
     "scripts/check-routes.ts",
     "scripts/accounts.ts",
     "scripts/register-tenant.ts",

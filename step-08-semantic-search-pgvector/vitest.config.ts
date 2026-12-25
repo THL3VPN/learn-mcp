@@ -16,11 +16,13 @@ export default defineConfig({
   test: { setupFiles: ["./test/setup.ts"] },
   plugins: [
     cloudflareTest({
+      remoteBindings: false,
       // Latest date supported by the locked Vitest runtime. Keep deployment on the creation date.
       miniflare: {
+        bindings: { EMBEDDINGS: "test" },
         compatibilityDate: "2026-12-17",
       },
-      wrangler: { configPath: "./wrangler.jsonc" },
+      config: true,
     }),
   ],
 });

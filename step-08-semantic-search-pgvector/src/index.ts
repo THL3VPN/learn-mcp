@@ -1,3 +1,4 @@
+import { registerSearch } from "./search";
 import { registerCompanyTools } from "./company";
 import { resolveTenant, type TenantContext } from "./tenant";
 import { lookupRoute, tenantTransaction } from "./db/router";
@@ -24,13 +25,14 @@ function toolError(text: string) {
 }
 
 function createServer() {
-  const server = new McpServer({ name: "learn-mcp-step-07", version: "0.1.0" });
+  const server = new McpServer({ name: "learn-mcp-step-08", version: "0.1.0" });
   const request = current.getStore();
   if (!request) throw new Error("Missing identity");
   const {identity,transact} = request;
   const { orgId, role } = identity;
   registerCompanyTools(server, identity, env, transact);
   registerSales(server, identity, transact);
+  registerSearch(server, env, transact, role);
   const schema = z.object({
     tables: z.array(z.object({ relation: z.string(), has_rows: z.boolean() })),
     columns: z.array(

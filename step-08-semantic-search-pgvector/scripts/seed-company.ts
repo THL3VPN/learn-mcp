@@ -15,7 +15,7 @@ const tables = [
     "customer_id, customer_name, customer_email, customer_city",
   ],
   ["public.categories", "category_id, category"],
-  ["public.products", "product_id, product_name, category_id, current_price"],
+  ["public.products", "product_id, product_name, category_id, current_price, description"],
   ["public.orders", "order_id, order_date, customer_id"],
   ["public.order_items", "order_id, line_no, product_id, quantity, unit_price"],
   [

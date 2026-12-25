@@ -1,3 +1,7 @@
 .cloudflare/
 
 /hyperdrive.json
+
+/hyperdrive-enterprise.json
+
+/.workers-ai.local

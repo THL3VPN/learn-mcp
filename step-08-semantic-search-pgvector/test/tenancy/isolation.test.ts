@@ -16,6 +16,9 @@ const order = {
   items: [{ productId: "item-a", quantity: 1 }],
 };
 const cases = {
+  add_policy_document: { document_id: "test.md", content: "1. Test rule." },
+  search_sales_policy: { question: "discount" },
+  find_products: { query: "labels" },
   describe_schema: {},
   list_company_members: {},
   list_my_companies: {},
@@ -411,3 +414,18 @@ test("removal immediately blocks the same token, including a warm KV hit", async
   );
   await rpc(reader, "tools/list", {}, 403);
 }, 15000);
+
+test("a perfect match in another company cannot cross shared or dedicated routes", async () => {
+  const question = "New customers may receive up to 10% off their first order without approval.";
+  // The shared demo company has this exact passage. Alice has no policies.
+  expect(await read(alice,"search_sales_policy",{question})).toMatchObject({
+    passages:[],abstained:true,message:expect.stringContaining("do not cover")
+  });
+  const own = await read(bob,"search_sales_policy",{question});
+  expect(own.abstained).toBe(false);
+  expect(own.passages[0]).toMatchObject({
+    document:"sales-policy.md",line:1,content:expect.stringContaining("5%"),similarity:expect.any(Number)
+  });
+  expect(JSON.stringify(own)).not.toContain("10%");
+  expect(await read(alice,"find_products",{query:"shipping labels"})).toEqual({products:[]});
+});

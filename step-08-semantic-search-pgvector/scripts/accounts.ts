@@ -15,7 +15,7 @@ const sql = await Promise.all(
 INSERT INTO account(id,accountId,providerId,userId,password,createdAt,updatedAt) VALUES ('${randomUUID()}','${id}','credential','${id}','${await hashPassword(password)}','${now}','${now}');`,
   ),
 );
-// Match the two operator-provisioned Step 07 routes. No passwords in SQL.
+// Match the two operator-provisioned Step 08 routes. No passwords in SQL.
 sql.unshift(`INSERT INTO organization(id,name,slug,createdAt) VALUES
   ('demo','North Supply','north-supply','${now}'),
   ('enterprise','South Retail','south-retail','${now}');`);

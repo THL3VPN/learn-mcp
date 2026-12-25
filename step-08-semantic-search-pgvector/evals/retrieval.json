@@ -1,0 +1,92 @@
+[
+  {
+    "company": "demo",
+    "question": "How much can new customers save on their first order?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 1
+    }
+  },
+  {
+    "company": "demo",
+    "question": "Who must approve discounts above 10%?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 2
+    }
+  },
+  {
+    "company": "demo",
+    "question": "How many days after delivery can I return unopened products?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 3
+    }
+  },
+  {
+    "company": "demo",
+    "question": "Can opened products be returned?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 4
+    }
+  },
+  {
+    "company": "demo",
+    "question": "When must approved credit customers pay their invoice?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 5
+    }
+  },
+  {
+    "company": "demo",
+    "question": "Do we provide free international shipping?",
+    "expected": "abstain"
+  },
+  {
+    "company": "enterprise",
+    "question": "How much can new customers save on their first order?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 1
+    }
+  },
+  {
+    "company": "enterprise",
+    "question": "Who must approve discounts above 5%?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 2
+    }
+  },
+  {
+    "company": "enterprise",
+    "question": "What is the return window for unopened products?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 3
+    }
+  },
+  {
+    "company": "enterprise",
+    "question": "Can opened products be returned?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 4
+    }
+  },
+  {
+    "company": "enterprise",
+    "question": "How many days do credit customers have to pay an invoice?",
+    "expected": {
+      "document": "sales-policy.md",
+      "line": 5
+    }
+  },
+  {
+    "company": "enterprise",
+    "question": "Do employees get health insurance?",
+    "expected": "abstain"
+  }
+]

@@ -16,6 +16,8 @@ const env = {
   ...process.env,
   MIGRATION_DATABASE_URL: url,
   SEED_ORG_ID: "other",
+  EMBEDDINGS: "test",
+  BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
   SALES_TEST_URL: url.replace("postgres:", "stockroom_connector:"),
 };
 const run = (file: string, ...args: string[]) =>
@@ -49,6 +51,8 @@ try {
   await admin.connect();
   try {
     await admin.query(`CREATE ROLE migration_owner LOGIN CREATEROLE PASSWORD '${password}'`);
+    // The disposable migration owner cannot install untrusted extensions.
+    await admin.query("CREATE EXTENSION vector");
     await admin.query("ALTER DATABASE postgres OWNER TO migration_owner");
     env.MIGRATION_DATABASE_URL = url.replace("postgres:", "migration_owner:");
     run("scripts/migrate.ts");
@@ -63,6 +67,18 @@ try {
     run("scripts/register-tenant.ts","other","HYPERDRIVE");
     run("scripts/register-tenant.ts","enterprise","HYPERDRIVE_ENTERPRISE");
     run("scripts/seed-company.ts");
+    run("scripts/register-tenant.ts", "demo", "HYPERDRIVE");
+    run("scripts/embed.ts");
+    run("scripts/embed.ts"); // Replacing the same document must not duplicate rules.
+    for (const [database, tenant, limit] of [["postgres","demo","10%"],["dedicated","enterprise","5%"]]) {
+      const check = new Client({ connectionString: url.replace(/postgres$/, database) });
+      await check.connect();
+      try {
+        const { rows } = await check.query("SELECT org_id, content, vector_dims(embedding) AS dims FROM policy_passages ORDER BY line");
+        if (rows.length !== 5 || !rows[0].content.includes(limit) || rows.some(r => r.org_id !== tenant || r.dims !== 1024))
+          throw new Error("Incorrect policy embedding or tenant");
+      } finally { await check.end(); }
+    }
 
     const owner = new Client({ connectionString: env.MIGRATION_DATABASE_URL });
     await owner.connect();
@@ -78,6 +94,9 @@ try {
       await owner.end();
     }
 
+    if (process.argv.includes("--eval")) {
+      run("scripts/eval-retrieval.ts", "--fixtures");
+    } else
     if (process.argv.includes("--check-queries")) {
       // Only in the fresh local cluster. Run the same MCP assertions without RLS.
       await admin.query("ALTER ROLE stockroom_connector BYPASSRLS");

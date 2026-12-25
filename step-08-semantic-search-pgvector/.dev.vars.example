@@ -1,8 +1,13 @@
 BETTER_AUTH_URL=http://localhost:8787
 BETTER_AUTH_SECRET=replace-me
 
-# Direct step-07-dev URL only. Set this in the ignored .env file for npm run dev.
+# Direct step-08-dev URL only. Set this in the ignored .env file for npm run dev.
 # CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:PASSWORD@DEV_HOST/neondb?sslmode=verify-full
 
-# Optional. Supply one existing Step 07 D1 organization and its staff-only OIDC app.
+# Optional. Supply one existing Step 08 D1 organization and its staff-only OIDC app.
 # STAFF_OIDC='{"orgId":"replace-with-organization-id","domain":"example.org","issuer":"https://login.example.org","clientId":"replace-me","clientSecret":"replace-me"}'
+
+# Local loader only: create a separate ignored .workers-ai.local with
+# WORKERS_AI_ACCOUNT_ID and WORKERS_AI_API_TOKEN. Never use CLOUDFLARE_API_TOKEN.
+# npm run embed uses .env.migrations for both Step 08 owner connections.
+# npm test selects EMBEDDINGS=test and uses disposable local databases.

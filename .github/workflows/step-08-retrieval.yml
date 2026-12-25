@@ -1,0 +1,25 @@
+name: Step 08 retrieval
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-16-pgvector
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run eval:retrieval
+        env:
+          EMBEDDINGS: test

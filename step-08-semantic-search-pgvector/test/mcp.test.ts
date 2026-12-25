@@ -99,10 +99,12 @@ const questions = [
 test("discovers company tools and identifies writes", async () => {
   const { result } = await rpc("tools/list");
   expect(result.tools.map((t: { name: string }) => t.name).sort()).toEqual([
+    "add_policy_document",
     "answer_business_question",
     "compare_designs",
     "create_order",
     "describe_schema",
+    "find_products",
     "get_company_settings",
     "get_sales_summary",
     "invite_member",
@@ -110,10 +112,13 @@ test("discovers company tools and identifies writes", async () => {
     "list_my_companies",
     "list_orders",
     "remove_member",
+    "search_sales_policy",
     "update_company_settings",
   ]);
   for (const tool of result.tools)
-    expect(tool.annotations.readOnlyHint).toBe(!["create_order","update_company_settings","invite_member","remove_member"].includes(tool.name));
+    expect(tool.annotations.readOnlyHint).toBe(!["add_policy_document","create_order","update_company_settings","invite_member","remove_member"].includes(tool.name));
+  expect(result.tools.find((t: { name: string }) => t.name === "add_policy_document").annotations)
+    .toMatchObject({ destructiveHint: true, idempotentHint: true, readOnlyHint: false });
   expect(result.tools.find((t: { name: string }) => t.name === "create_order").annotations)
     .toMatchObject({ destructiveHint: false, idempotentHint: false });
   expect(
@@ -522,4 +527,56 @@ integration("the settings tool writes only through the registry-selected binding
       (await client.query("SELECT current_database() AS db,currency FROM company_settings WHERE org_id=$1", [orgId])).rows[0]);
     expect(row).toEqual({ db: orgId === "enterprise" ? "dedicated" : "postgres", currency });
   }
+});
+
+integration("semantic search returns cited matches and abstains on unrelated questions",async()=>{
+  const match=await sales("search_sales_policy",{question:"Opened products cannot be returned."});
+  expect(match.passages[0]).toMatchObject({document:"sales-policy.md",line:4,similarity:expect.closeTo(1)});
+  expect(await sales("search_sales_policy",{question:"Employee healthcare coverage"})).toMatchObject({abstained:true,passages:[]});
+  const catalog=await sales("find_products",{query:"Labels for displaying delivery addresses on outgoing parcels."});
+  expect(catalog.products[0]).toMatchObject({product_id:"P07",similarity:expect.closeTo(1)});
+  expect(catalog.products).toHaveLength(3);
+  const byCode = await sales("find_products", { query: "What is product p07?" });
+  expect(byCode.products[0].product_id).toBe("P07");
+});
+
+test("policy writes require an administrator and bounded numbered rules", async () => {
+  const document_id = "delivery.md";
+  const member = await companyCall("add_policy_document", { document_id, content: "1. Delivery." },
+    { ...admin, userId: "bob", role: "member" });
+  expect(member.isError).toBe(true);
+  expect(member.content[0].text).toMatch(/^403 Forbidden.*administrator/);
+  for (const content of ["1. First.\n3. Third.", "1. " + "x".repeat(1001),
+    Array.from({ length: 33 }, (_, i) => (i + 1) + ". Rule").join("\n")]) {
+    const reply = await companyCall("add_policy_document", { document_id, content });
+    expect(reply.isError).toBe(true);
+    expect(reply.content[0].text).toMatch(/numbered|too large/);
+  }
+  const tooLarge = await rpc("tools/call", {
+    name: "add_policy_document", arguments: { document_id, content: "1. " + "x".repeat(12000) },
+  });
+  expect(JSON.stringify(tooLarge)).toMatch(/too large/i);
+});
+
+integration("Alice replaces South Retail rules atomically and Bob cannot change them", async () => {
+  const alice = { orgId: "enterprise", userId: "alice", role: "admin" as const, ...await lookupRoute(env, "enterprise") };
+  const bob = { ...alice, userId: "bob", role: "member" as const };
+  const north = { ...admin, orgId: "demo", ...await lookupRoute(env, "demo") };
+  const document_id = "delivery-test.md";
+  const add = (identity: typeof alice | typeof bob | typeof north, content: string) =>
+    companyCall("add_policy_document", { document_id, content }, identity);
+  const read = (identity: typeof alice | typeof bob | typeof north) =>
+    tenantTransaction(env, identity)(async client => (await client.query(
+      "SELECT line, content FROM policy_passages WHERE document_id=$1 ORDER BY line", [document_id],
+    )).rows);
+  await add(north, "1. North dispatch.");
+  expect((await add(alice, "1. Dispatch on Monday.\n2. Collect on Tuesday.")).structuredContent)
+    .toEqual({ document_id, passages: 2 });
+  expect((await add(alice, "1. Dispatch on Friday.")).structuredContent).toEqual({ document_id, passages: 1 });
+  expect((await add(bob, "1. Dispatch on Sunday.")).isError).toBe(true);
+  expect((await add(alice, "1. Invalid\u0000rule.")).isError).toBe(true);
+  expect(await read(bob)).toEqual([{ line: 1, content: "Dispatch on Friday." }]);
+  expect(await read(north)).toEqual([{ line: 1, content: "North dispatch." }]);
+  const found = await companyCall("search_sales_policy", { question: "Dispatch on Friday." }, bob);
+  expect(found.structuredContent.passages[0]).toMatchObject({ document: document_id, line: 1, content: "Dispatch on Friday." });
 });

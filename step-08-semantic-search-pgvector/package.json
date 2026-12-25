@@ -9,15 +9,17 @@
     "pg": "^8.23.1",
     "zod": "4.6.7"
   },
-  "name": "learn-mcp-step-07",
+  "name": "learn-mcp-step-08",
   "version": "0.1.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "node --env-file=.env node_modules/wrangler/bin/wrangler.js dev",
-    "typecheck": "wrangler types && tsc",
+    "dev": "cf dev",
+    "typecheck": "cf workers types && tsc",
     "test": "node scripts/test-sales.ts",
-    "deploy": "wrangler deploy",
+    "deploy": "cf deploy",
+    "embed": "node --env-file-if-exists=.workers-ai.local --env-file=.env.migrations scripts/embed.ts",
+    "eval:retrieval": "node --network-family-autoselection-attempt-timeout=3000 --env-file-if-exists=.workers-ai.local --env-file-if-exists=.env.migrations scripts/eval-retrieval.ts",
     "db:migrate": "node --env-file-if-exists=.env.migrations scripts/migrate.ts",
     "db:seed": "node --env-file-if-exists=.env.migrations scripts/seed-company.ts",
     "test:queries": "node scripts/test-sales.ts --check-queries",
@@ -27,6 +29,7 @@
     "db:check-routes": "node --env-file=.env scripts/check-routes.ts"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.2",
     "@cloudflare/vitest-plugin": "1.10.4",
     "@types/node": "24.19.4",
     "@types/pg": "^8.23.1",
@@ -34,7 +37,7 @@
     "cf": "^1.1.0",
     "jose": "^6.3.1",
     "typescript": "7.0.2",
-    "vitest": "5.1.2",
-    "wrangler": "4.171.1"
+    "vite": "^8.4.5",
+    "vitest": "5.1.2"
   }
 }
